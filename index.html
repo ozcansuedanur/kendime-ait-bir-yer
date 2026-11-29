@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kendime Ait Bir Yer</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f8f4ed;
+  color: #46352f;
+  font-family: Georgia, serif;
+}
+
+header {
+  padding: 28px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5d9cd;
+}
+
+.logo {
+  font-size: 25px;
+  color: #773b43;
+  font-style: italic;
+}
+
+nav a {
+  color: #59453e;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px 85px;
+}
+
+.hero small {
+  color: #956b61;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 68px);
+  font-weight: normal;
+  margin: 25px 0;
+  color: #713c43;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 550px;
+  margin: auto;
+  color: #79675e;
+}
+
+section {
+  padding: 65px 9%;
+}
+
+.section-title {
+  font-size: 34px;
+  font-weight: normal;
+  color: #713c43;
+  margin-bottom: 15px;
+}
+
+.section-desc {
+  color: #8c786d;
+  margin-bottom: 35px;
+  line-height: 1.7;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: #fffdf9;
+  padding: 30px;
+  border: 1px solid #e9ded3;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card .symbol {
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  font-size: 22px;
+  font-weight: normal;
+  color: #713c43;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #817168;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.about {
+  background: #eee5da;
+  text-align: center;
+}
+
+.about p {
+  max-width: 650px;
+  margin: 25px auto 0;
+  line-height: 2;
+  color: #69564d;
+}
+
+.quote {
+  text-align: center;
+  padding: 85px 20px;
+  color: #713c43;
+  font-size: 27px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  background: #713c43;
+  color: #f8f4ed;
+  font-size: 13px;
+}
+
+@media(max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 12px;
+  }
+
+  section {
+    padding: 50px 7%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Kendime Ait Bir Yer</div>
+  <nav>
+    <a href="#anasayfa">Ana Sayfa</a>
+    <a href="#hakkimda">Hakkımda</a>
+    <a href="#gunlugum">Günlüğüm</a>
+    <a href="#kesiflerim">Keşiflerim</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero" id="anasayfa">
+  <small>Biraz hayat, biraz ben...</small>
+  <h1>Kendime Ait Bir Yer</h1>
+  <p>
+    Bazen bir kitapta, bazen bir sokakta,
+    bazen de küçük bir anın içinde saklı
+    bütün güzellikleri biriktirdiğim kişisel
+    köşeme hoş geldin.
+  </p>
+</div>
+
+<section id="hakkimda" class="about">
+  <h2 class="section-title">Merhaba, ben!</h2>
+  <p>
+    Burası düşüncelerimi, keşiflerimi, okuduğum
+    kitapları ve hayatın içinden küçük anları
+    biriktirdiğim kendime ait bir alan.
+    Her şeyin kusursuz olmasına gerek yok.
+    Bazen yalnızca hissettiklerimizi yazmak yeterli.
+  </p>
+</section>
+
+<section id="gunlugum">
+  <h2 class="section-title">Günlüğümden</h2>
+  <p class="section-desc">
+    Aklımdan geçenler, küçük notlar ve unutmak istemediğim anlar.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="symbol">✧</div>
+      <h3>Küçük notlar</h3>
+      <p>Gün içinde aklımda kalan düşünceler ve kendime bıraktığım satırlar.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">♡</div>
+      <h3>Hayatın içinden</h3>
+      <p>Gündelik hayatın içinde fark ettiğim küçük güzellikler.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">☁</div>
+      <h3>Anılar</h3>
+      <p>Unutmak istemediğim günler, insanlar ve güzel tesadüfler.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kesiflerim">
+  <h2 class="section-title">Keşif Defterim</h2>
+  <p class="section-desc">
+    Okuduklarım, gördüklerim ve yeni keşfettiğim şeyler.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="symbol">📖</div>
+      <h3>Kitaplığım</h3>
+      <p>Okuduğum kitaplar, sevdiğim cümleler ve kitap yorumlarım.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">✈</div>
+      <h3>Gezilerim</h3>
+      <p>Gezdiğim şehirler, keşfettiğim sokaklar ve seyahat notlarım.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">✿</div>
+      <h3>Fotoğraf albümüm</h3>
+      <p>Gözümün güzel bulduğu, saklamak istediğim kareler.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">♡</div>
+      <h3>İlgi alanlarım</h3>
+      <p>Sevdiğim şeyler, ilham aldığım fikirler ve yeni uğraşlarım.</p>
+    </div>
+  </div>
+</section>
+
+<div class="quote">
+  "Bazı şeyler yalnızca kendimize ait
+  bir yerde güzelleşir."
+</div>
+
+</main>
+
+<footer>
+  © 2026 Kendime Ait Bir Yer · Sevgiyle hazırlandı.
+</footer>
+
+</body>
+</html>
