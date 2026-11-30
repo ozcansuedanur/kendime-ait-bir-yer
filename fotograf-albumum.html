@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fotoğraf albümüm · Kendime Ait Bir Yer</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #f8f4ed;
+  color: #46352f;
+  font-family: Georgia, serif;
+}
+
+header {
+  padding: 28px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5d9cd;
+}
+
+.logo {
+  font-size: 25px;
+  color: #773b43;
+  font-style: italic;
+  text-decoration: none;
+}
+
+nav a {
+  color: #59453e;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+}
+
+.page-head {
+  text-align: center;
+  padding: 80px 20px 50px;
+}
+
+.page-head .symbol {
+  font-size: 36px;
+  color: #713c43;
+}
+
+.page-head h1 {
+  font-size: clamp(34px, 6vw, 56px);
+  font-weight: normal;
+  color: #713c43;
+  margin: 18px 0;
+}
+
+.page-head p {
+  color: #79675e;
+  line-height: 1.8;
+  max-width: 520px;
+  margin: auto;
+}
+
+.entries {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+.entry {
+  background: #fffdf9;
+  border: 1px solid #e9ded3;
+  padding: 34px;
+  margin-bottom: 26px;
+}
+
+.entry .date {
+  color: #956b61;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.entry h2 {
+  font-size: 24px;
+  font-weight: normal;
+  color: #713c43;
+  margin: 10px 0 16px;
+}
+
+.entry p {
+  color: #69564d;
+  line-height: 1.9;
+  margin-bottom: 12px;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 10px;
+  color: #956b61;
+  text-decoration: none;
+  font-style: italic;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  background: #713c43;
+  color: #f8f4ed;
+  font-size: 13px;
+}
+
+@media(max-width: 600px) {
+  header { flex-direction: column; gap: 20px; }
+  nav a { margin: 0 7px; font-size: 12px; }
+  .entry { padding: 24px; }
+}
+
+.album {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.photo {
+  background: #fffdf9;
+  border: 1px solid #e9ded3;
+  padding: 12px 12px 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.photo:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(113, 60, 67, 0.08);
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  background: #eee5da;
+}
+
+.photo h3 {
+  font-size: 17px;
+  font-weight: normal;
+  color: #713c43;
+  margin-top: 14px;
+}
+
+.photo .count {
+  font-size: 12px;
+  color: #956b61;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+.empty {
+  text-align: center;
+  color: #8c786d;
+  font-style: italic;
+  padding: 40px 0;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(70, 53, 47, 0.55);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 40px 16px;
+  z-index: 10;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox-box {
+  background: #f8f4ed;
+  max-width: 760px;
+  width: 100%;
+  padding: 26px;
+  position: relative;
+}
+
+.lightbox-box img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #eee5da;
+  display: block;
+}
+
+.lightbox-box h2 {
+  font-size: 26px;
+  font-weight: normal;
+  color: #713c43;
+  margin: 20px 0 8px;
+}
+
+.lightbox-box .desc {
+  color: #69564d;
+  line-height: 1.8;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 30px;
+  color: #713c43;
+  cursor: pointer;
+  font-family: Georgia, serif;
+}
+
+.comments {
+  margin-top: 28px;
+  border-top: 1px solid #e5d9cd;
+  padding-top: 22px;
+}
+
+.comments h3 {
+  font-size: 19px;
+  font-weight: normal;
+  color: #713c43;
+  margin-bottom: 14px;
+}
+
+.comment {
+  background: #fffdf9;
+  border: 1px solid #e9ded3;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+.comment .who {
+  color: #713c43;
+  font-size: 14px;
+}
+
+.comment .when {
+  color: #a08e84;
+  font-size: 11px;
+  margin-left: 8px;
+}
+
+.comment p {
+  color: #69564d;
+  line-height: 1.7;
+  margin-top: 6px;
+  white-space: pre-wrap;
+}
+
+.comment-form {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.comment-form input,
+.comment-form textarea {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  padding: 12px;
+  border: 1px solid #e2d4c7;
+  background: #fffdf9;
+  color: #46352f;
+}
+
+.comment-form textarea { min-height: 90px; resize: vertical; }
+
+.comment-form button {
+  justify-self: start;
+  background: #713c43;
+  color: #f8f4ed;
+  border: none;
+  padding: 11px 26px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.comment-form button:disabled { opacity: 0.6; cursor: default; }
+
+.note {
+  color: #8c786d;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 30px;
+  color: #956b61;
+  text-decoration: none;
+  font-style: italic;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">Kendime Ait Bir Yer</a>
+  <nav>
+    <a href="index.html#anasayfa">Ana Sayfa</a>
+    <a href="index.html#hakkimda">Hakkımda</a>
+    <a href="index.html#gunlugum">Günlüğüm</a>
+    <a href="index.html#kesiflerim">Keşiflerim</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="page-head">
+  <div class="symbol">✿</div>
+  <h1>Fotoğraf albümüm</h1>
+  <p>Gözümün güzel bulduğu, saklamak istediğim kareler.</p>
+</div>
+
+<div class="album">
+  <div class="grid" id="grid"></div>
+  <a class="back" href="index.html#kesiflerim">← Keşif Defterime dön</a>
+</div>
+
+</main>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-box">
+    <button class="close" id="close" aria-label="Kapat">×</button>
+    <img id="lb-img" alt="">
+    <h2 id="lb-title"></h2>
+    <p class="desc" id="lb-desc"></p>
+
+    <div class="comments">
+      <h3>Yorumlar</h3>
+      <div id="comment-list"></div>
+      <form class="comment-form" id="comment-form">
+        <input id="c-name" maxlength="60" placeholder="Adın" required>
+        <textarea id="c-text" maxlength="1000" placeholder="Bu fotoğraf hakkında bir şey yaz..." required></textarea>
+        <button type="submit">Yorum gönder</button>
+        <span class="note" id="c-note"></span>
+        <span class="note" id="demo-note">Not: Yorumlar şimdilik deneme aşamasında, yalnızca senin tarayıcında görünür.</span>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 Kendime Ait Bir Yer · Sevgiyle hazırlandı.
+</footer>
+
+<script>
+/* =========================================================
+   FOTOĞRAF EKLEMEK İÇİN:
+   1) Fotoğrafını GitHub'da "fotograflar" klasörüne yükle
+      (klasörü aç → "Add file" → "Upload files").
+   2) Aşağıdaki listeye yeni bir satır ekle. Örnek:
+        { dosya: "deniz.jpg", baslik: "Denize bakarken", aciklama: "Kısa bir not..." },
+      "dosya" yüklediğin fotoğrafın adıyla aynı olmalı
+      (büyük/küçük harf dahil). Her satırın sonunda virgül olsun.
+   En üstteki fotoğraf albümde ilk sırada görünür.
+   ========================================================= */
+
+const FOTOGRAFLAR = [
+  // Bu üç fotoğraf sadece örnek (demo). Kendi fotoğraflarını ekleyince bu satırları silebilirsin.
+  { dosya: "ornek-1.svg", baslik: "Sabah kahvesi", aciklama: "Pencere kenarında, günün ilk sessiz anı." },
+  { dosya: "ornek-2.svg", baslik: "Eski bir sokak", aciklama: "Yürürken tesadüfen karşıma çıkan küçük bir köşe." },
+  { dosya: "ornek-3.svg", baslik: "Gün batımı", aciklama: "Gökyüzünün en sevdiğim rengi." },
+];
+
+
+/* ---- Buradan aşağısını değiştirmene gerek yok ---- */
+
+const SUPABASE_URL = "";
+const SUPABASE_KEY = "";
+
+const grid = document.getElementById("grid");
+const lightbox = document.getElementById("lightbox");
+const list = document.getElementById("comment-list");
+const form = document.getElementById("comment-form");
+const note = document.getElementById("c-note");
+let current = null;
+
+/* DEMO: Yorum sistemi henüz bağlı değil. Yorumlar şimdilik sadece
+   yorumu yazan kişinin kendi tarayıcısında saklanır. */
+const DEMO_YORUMLAR = {
+  "ornek-1.svg": [{ isim: "Elif", yorum: "Ne huzurlu bir kare!", created_at: "2026-11-20" }],
+  "ornek-2.svg": [{ isim: "Can", yorum: "Bu sokağı ben de çok severim.", created_at: "2026-11-22" }]
+};
+
+function demoGet(foto) {
+  let mine = [];
+  try { mine = JSON.parse(localStorage.getItem("demo-yorum-" + foto) || "[]"); } catch (e) {}
+  return (DEMO_YORUMLAR[foto] || []).concat(mine);
+}
+
+function demoAdd(foto, isim, yorum) {
+  let mine = [];
+  try { mine = JSON.parse(localStorage.getItem("demo-yorum-" + foto) || "[]"); } catch (e) {}
+  mine.push({ isim: isim, yorum: yorum, created_at: new Date().toISOString() });
+  localStorage.setItem("demo-yorum-" + foto, JSON.stringify(mine));
+}
+
+function api(path, options) {
+  options = options || {};
+  options.headers = Object.assign({
+    apikey: SUPABASE_KEY,
+    Authorization: "Bearer " + SUPABASE_KEY,
+    "Content-Type": "application/json"
+  }, options.headers || {});
+  return fetch(SUPABASE_URL + "/rest/v1/" + path, options).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.status === 204 || r.status === 201 ? null : r.json();
+  });
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+
+function drawGrid(counts) {
+  grid.innerHTML = "";
+  if (!FOTOGRAFLAR.length) {
+    const empty = el("p", "empty", "Henüz fotoğraf eklenmedi. Yakında burada olacaklar.");
+    empty.style.gridColumn = "1 / -1";
+    grid.appendChild(empty);
+    return;
+  }
+  FOTOGRAFLAR.forEach(function (f) {
+    const card = el("div", "photo");
+    const img = el("img");
+    img.src = "fotograflar/" + f.dosya;
+    img.alt = f.baslik || "";
+    img.loading = "lazy";
+    card.appendChild(img);
+    card.appendChild(el("h3", "", f.baslik || ""));
+    const n = counts[f.dosya] || 0;
+    card.appendChild(el("div", "count", n ? n + " yorum" : "Yorum yap"));
+    card.onclick = function () { openPhoto(f); };
+    grid.appendChild(card);
+  });
+}
+
+function loadCounts() {
+  if (!SUPABASE_URL) {
+    const counts = {};
+    FOTOGRAFLAR.forEach(function (f) { counts[f.dosya] = demoGet(f.dosya).length; });
+    return drawGrid(counts);
+  }
+  api("yorumlar?select=foto").then(function (rows) {
+    const counts = {};
+    rows.forEach(function (r) { counts[r.foto] = (counts[r.foto] || 0) + 1; });
+    drawGrid(counts);
+  }).catch(function () { drawGrid({}); });
+}
+
+function loadComments() {
+  list.innerHTML = "";
+  list.appendChild(el("p", "note", "Yorumlar yükleniyor..."));
+  const getRows = SUPABASE_URL
+    ? api("yorumlar?select=isim,yorum,created_at&foto=eq." + encodeURIComponent(current.dosya) + "&order=created_at.asc")
+    : Promise.resolve(demoGet(current.dosya));
+  getRows
+    .then(function (rows) {
+      list.innerHTML = "";
+      if (!rows.length) list.appendChild(el("p", "note", "İlk yorumu sen yaz."));
+      rows.forEach(function (r) {
+        const c = el("div", "comment");
+        const who = el("span", "who", r.isim);
+        const when = el("span", "when", new Date(r.created_at).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }));
+        c.appendChild(who);
+        c.appendChild(when);
+        c.appendChild(el("p", "", r.yorum));
+        list.appendChild(c);
+      });
+    })
+    .catch(function () {
+      list.innerHTML = "";
+      list.appendChild(el("p", "note", "Yorumlar şu an yüklenemedi, biraz sonra tekrar dene."));
+    });
+}
+
+function openPhoto(f) {
+  current = f;
+  document.getElementById("lb-img").src = "fotograflar/" + f.dosya;
+  document.getElementById("lb-img").alt = f.baslik || "";
+  document.getElementById("lb-title").textContent = f.baslik || "";
+  document.getElementById("lb-desc").textContent = f.aciklama || "";
+  note.textContent = "";
+  lightbox.classList.add("open");
+  document.body.style.overflow = "hidden";
+  loadComments();
+}
+
+function closePhoto() {
+  lightbox.classList.remove("open");
+  document.body.style.overflow = "";
+  loadCounts();
+}
+
+document.getElementById("close").onclick = closePhoto;
+lightbox.onclick = function (e) { if (e.target === lightbox) closePhoto(); };
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePhoto(); });
+
+form.onsubmit = function (e) {
+  e.preventDefault();
+  const isim = document.getElementById("c-name").value.trim();
+  const yorum = document.getElementById("c-text").value.trim();
+  if (!isim || !yorum) return;
+  const btn = form.querySelector("button");
+  btn.disabled = true;
+  note.textContent = "Gönderiliyor...";
+  const send = SUPABASE_URL
+    ? api("yorumlar", {
+        method: "POST",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify({ foto: current.dosya, isim: isim, yorum: yorum })
+      })
+    : Promise.resolve(demoAdd(current.dosya, isim, yorum));
+  send.then(function () {
+    document.getElementById("c-text").value = "";
+    note.textContent = "Teşekkürler, yorumun eklendi.";
+    loadComments();
+  }).catch(function () {
+    note.textContent = "Yorum gönderilemedi, biraz sonra tekrar dene.";
+  }).finally(function () { btn.disabled = false; });
+};
+
+if (SUPABASE_URL) document.getElementById("demo-note").style.display = "none";
+loadCounts();
+</script>
+
+</body>
+</html>

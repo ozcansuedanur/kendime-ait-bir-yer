@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İlgi alanlarım · Kendime Ait Bir Yer</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #f8f4ed;
+  color: #46352f;
+  font-family: Georgia, serif;
+}
+
+header {
+  padding: 28px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5d9cd;
+}
+
+.logo {
+  font-size: 25px;
+  color: #773b43;
+  font-style: italic;
+  text-decoration: none;
+}
+
+nav a {
+  color: #59453e;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+}
+
+.page-head {
+  text-align: center;
+  padding: 80px 20px 50px;
+}
+
+.page-head .symbol {
+  font-size: 36px;
+  color: #713c43;
+}
+
+.page-head h1 {
+  font-size: clamp(34px, 6vw, 56px);
+  font-weight: normal;
+  color: #713c43;
+  margin: 18px 0;
+}
+
+.page-head p {
+  color: #79675e;
+  line-height: 1.8;
+  max-width: 520px;
+  margin: auto;
+}
+
+.entries {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+.entry {
+  background: #fffdf9;
+  border: 1px solid #e9ded3;
+  padding: 34px;
+  margin-bottom: 26px;
+}
+
+.entry .date {
+  color: #956b61;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.entry h2 {
+  font-size: 24px;
+  font-weight: normal;
+  color: #713c43;
+  margin: 10px 0 16px;
+}
+
+.entry p {
+  color: #69564d;
+  line-height: 1.9;
+  margin-bottom: 12px;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 10px;
+  color: #956b61;
+  text-decoration: none;
+  font-style: italic;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  background: #713c43;
+  color: #f8f4ed;
+  font-size: 13px;
+}
+
+@media(max-width: 600px) {
+  header { flex-direction: column; gap: 20px; }
+  nav a { margin: 0 7px; font-size: 12px; }
+  .entry { padding: 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">Kendime Ait Bir Yer</a>
+  <nav>
+    <a href="index.html#anasayfa">Ana Sayfa</a>
+    <a href="index.html#hakkimda">Hakkımda</a>
+    <a href="index.html#gunlugum">Günlüğüm</a>
+    <a href="index.html#kesiflerim">Keşiflerim</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="page-head">
+  <div class="symbol">♡</div>
+  <h1>İlgi alanlarım</h1>
+  <p>Sevdiğim şeyler, ilham aldığım fikirler ve yeni uğraşlarım.</p>
+</div>
+
+<div class="entries">
+
+  <!--
+    YENİ YAZI EKLEMEK İÇİN:
+    Aşağıdaki <article class="entry"> ... </article> bloğunu
+    olduğu gibi kopyala ve hemen altına yapıştır.
+    Sonra tarihi, başlığı ve metni kendine göre değiştir.
+    Yeni bir paragraf için yeni bir <p> ... </p> satırı ekle.
+    En yeni yazıyı en üste koyabilirsin.
+  -->
+
+  <article class="entry">
+    <div class="date">Tarih buraya</div>
+    <h2>Başlık buraya</h2>
+    <p>Yazını buraya yaz...</p>
+  </article>
+
+  <a class="back" href="index.html#kesiflerim">← Keşif Defterime dön</a>
+
+</div>
+
+</main>
+
+<footer>
+  © 2026 Kendime Ait Bir Yer · Sevgiyle hazırlandı.
+</footer>
+
+</body>
+</html>
