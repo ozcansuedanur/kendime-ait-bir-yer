@@ -305,6 +305,76 @@ footer {
   text-decoration: none;
   font-style: italic;
 }
+
+.admin-bar {
+  max-width: 1100px;
+  margin: 0 auto 26px;
+  padding: 0 20px;
+}
+
+.panel {
+  background: #fffdf9;
+  border: 1px solid #e9ded3;
+  padding: 24px;
+  display: grid;
+  gap: 10px;
+  max-width: 520px;
+}
+
+.panel h3 {
+  font-size: 19px;
+  font-weight: normal;
+  color: #713c43;
+}
+
+.panel input,
+.panel textarea {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  padding: 11px;
+  border: 1px solid #e2d4c7;
+  background: #f8f4ed;
+  color: #46352f;
+}
+
+.panel button,
+.link-btn {
+  justify-self: start;
+  background: #713c43;
+  color: #f8f4ed;
+  border: none;
+  padding: 10px 24px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.link-btn.light {
+  background: none;
+  color: #956b61;
+  padding: 0;
+  font-style: italic;
+  font-size: 13px;
+}
+
+.delete {
+  background: none;
+  border: none;
+  color: #a08e84;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 12px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.footer-login {
+  color: #e9d3d0;
+  font-size: 11px;
+  margin-left: 8px;
+  cursor: pointer;
+  opacity: 0.6;
+}
 </style>
 </head>
 
@@ -328,6 +398,29 @@ footer {
   <p>Gözümün güzel bulduğu, saklamak istediğim kareler.</p>
 </div>
 
+<!-- Sadece site sahibi giriş yapınca görünen alan -->
+<div class="admin-bar" id="admin-bar" style="display:none">
+
+  <form class="panel" id="login-form" style="display:none">
+    <h3>Giriş yap</h3>
+    <input type="password" id="l-pass" placeholder="Şifre" required>
+    <button type="submit">Giriş</button>
+    <span class="note" id="l-note"></span>
+  </form>
+
+  <form class="panel" id="upload-form" style="display:none">
+    <h3>Yeni fotoğraf paylaş</h3>
+    <input type="file" id="u-file" accept="image/*" required>
+    <input id="u-title" maxlength="120" placeholder="Başlık">
+    <textarea id="u-desc" maxlength="1000" placeholder="Açıklama (isteğe bağlı)"></textarea>
+    <button type="submit">Paylaş</button>
+    <span class="note" id="u-note"></span>
+    <span class="note">Demo: Buradan eklediğin fotoğraflar şimdilik yalnızca bu tarayıcıda görünür.</span>
+    <button type="button" class="link-btn light" id="logout">Çıkış yap</button>
+  </form>
+
+</div>
+
 <div class="album">
   <div class="grid" id="grid"></div>
   <a class="back" href="index.html#kesiflerim">← Keşif Defterime dön</a>
@@ -341,6 +434,7 @@ footer {
     <img id="lb-img" alt="">
     <h2 id="lb-title"></h2>
     <p class="desc" id="lb-desc"></p>
+    <button class="delete" id="lb-delete" style="display:none">Bu fotoğrafı sil</button>
 
     <div class="comments">
       <h3>Yorumlar</h3>
@@ -350,7 +444,7 @@ footer {
         <textarea id="c-text" maxlength="1000" placeholder="Bu fotoğraf hakkında bir şey yaz..." required></textarea>
         <button type="submit">Yorum gönder</button>
         <span class="note" id="c-note"></span>
-        <span class="note" id="demo-note">Not: Yorumlar şimdilik deneme aşamasında, yalnızca senin tarayıcında görünür.</span>
+        <span class="note">Not: Bu bölüm şimdilik demo. Yorumlar yalnızca yazanın kendi tarayıcısında görünür.</span>
       </form>
     </div>
   </div>
@@ -358,71 +452,61 @@ footer {
 
 <footer>
   © 2026 Kendime Ait Bir Yer · Sevgiyle hazırlandı.
+  <span class="footer-login" id="show-login">giriş</span>
 </footer>
 
 <script>
 /* =========================================================
-   FOTOĞRAF EKLEMEK İÇİN:
-   1) Fotoğrafını GitHub'da "fotograflar" klasörüne yükle
-      (klasörü aç → "Add file" → "Upload files").
-   2) Aşağıdaki listeye yeni bir satır ekle. Örnek:
-        { dosya: "deniz.jpg", baslik: "Denize bakarken", aciklama: "Kısa bir not..." },
-      "dosya" yüklediğin fotoğrafın adıyla aynı olmalı
-      (büyük/küçük harf dahil). Her satırın sonunda virgül olsun.
-   En üstteki fotoğraf albümde ilk sırada görünür.
+   FOTOĞRAF ALBÜMÜ (DEMO)
+
+   Sitede paylaşmayı denemek için:
+   Sayfanın en altındaki küçük "giriş" yazısına tıkla,
+   aşağıdaki DEMO_SIFRE ile giriş yap. Üstte "Yeni fotoğraf
+   paylaş" kutusu çıkar. Ziyaretçiler sadece yorum yazabilir.
+
+   ÖNEMLİ: Bu bir demo. Sitede paylaşılan fotoğraflar ve
+   yorumlar sadece o tarayıcıda saklanır, başkaları göremez.
+   Herkesin görmesini istediğin fotoğrafları kalıcı eklemek
+   için: fotoğrafı GitHub'da "fotograflar" klasörüne yükle
+   ve aşağıdaki FOTOGRAFLAR listesine bir satır ekle.
    ========================================================= */
 
+const DEMO_SIFRE = "demo123";
+
 const FOTOGRAFLAR = [
-  // Bu üç fotoğraf sadece örnek (demo). Kendi fotoğraflarını ekleyince bu satırları silebilirsin.
+  // Bu üç fotoğraf sadece örnek. Kendi fotoğraflarını ekleyince bu satırları silebilirsin.
   { dosya: "ornek-1.svg", baslik: "Sabah kahvesi", aciklama: "Pencere kenarında, günün ilk sessiz anı." },
   { dosya: "ornek-2.svg", baslik: "Eski bir sokak", aciklama: "Yürürken tesadüfen karşıma çıkan küçük bir köşe." },
   { dosya: "ornek-3.svg", baslik: "Gün batımı", aciklama: "Gökyüzünün en sevdiğim rengi." },
 ];
 
-
-/* ---- Buradan aşağısını değiştirmene gerek yok ---- */
-
-const SUPABASE_URL = "";
-const SUPABASE_KEY = "";
-
-const grid = document.getElementById("grid");
-const lightbox = document.getElementById("lightbox");
-const list = document.getElementById("comment-list");
-const form = document.getElementById("comment-form");
-const note = document.getElementById("c-note");
-let current = null;
-
-/* DEMO: Yorum sistemi henüz bağlı değil. Yorumlar şimdilik sadece
-   yorumu yazan kişinin kendi tarayıcısında saklanır. */
-const DEMO_YORUMLAR = {
+const ORNEK_YORUMLAR = {
   "ornek-1.svg": [{ isim: "Elif", yorum: "Ne huzurlu bir kare!", created_at: "2026-11-20" }],
   "ornek-2.svg": [{ isim: "Can", yorum: "Bu sokağı ben de çok severim.", created_at: "2026-11-22" }]
 };
 
-function demoGet(foto) {
-  let mine = [];
-  try { mine = JSON.parse(localStorage.getItem("demo-yorum-" + foto) || "[]"); } catch (e) {}
-  return (DEMO_YORUMLAR[foto] || []).concat(mine);
+
+/* ---- Buradan aşağısını değiştirmene gerek yok ---- */
+
+const $ = (id) => document.getElementById(id);
+const grid = $("grid"), lightbox = $("lightbox"), list = $("comment-list");
+let current = null;
+
+function read(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
+}
+function write(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+
+function isAdmin() { return sessionStorage.getItem("demo-yonetici") === "1"; }
+
+function allPhotos() {
+  const mine = read("demo-fotograflar", []);
+  const fixed = FOTOGRAFLAR.map((f) => ({ id: f.dosya, src: "fotograflar/" + f.dosya, baslik: f.baslik, aciklama: f.aciklama, sabit: true }));
+  return mine.concat(fixed);
 }
 
-function demoAdd(foto, isim, yorum) {
-  let mine = [];
-  try { mine = JSON.parse(localStorage.getItem("demo-yorum-" + foto) || "[]"); } catch (e) {}
-  mine.push({ isim: isim, yorum: yorum, created_at: new Date().toISOString() });
-  localStorage.setItem("demo-yorum-" + foto, JSON.stringify(mine));
-}
-
-function api(path, options) {
-  options = options || {};
-  options.headers = Object.assign({
-    apikey: SUPABASE_KEY,
-    Authorization: "Bearer " + SUPABASE_KEY,
-    "Content-Type": "application/json"
-  }, options.headers || {});
-  return fetch(SUPABASE_URL + "/rest/v1/" + path, options).then(function (r) {
-    if (!r.ok) throw new Error(r.status);
-    return r.status === 204 || r.status === 201 ? null : r.json();
-  });
+function comments(id) {
+  return (ORNEK_YORUMLAR[id] || []).concat(read("demo-yorum-" + id, []));
 }
 
 function el(tag, cls, text) {
@@ -432,116 +516,165 @@ function el(tag, cls, text) {
   return e;
 }
 
-function drawGrid(counts) {
+function trDate(d) {
+  return new Date(d).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function drawGrid() {
   grid.innerHTML = "";
-  if (!FOTOGRAFLAR.length) {
-    const empty = el("p", "empty", "Henüz fotoğraf eklenmedi. Yakında burada olacaklar.");
+  const photos = allPhotos();
+  if (!photos.length) {
+    const empty = el("p", "empty", "Henüz fotoğraf paylaşılmadı. Yakında burada olacaklar.");
     empty.style.gridColumn = "1 / -1";
     grid.appendChild(empty);
     return;
   }
-  FOTOGRAFLAR.forEach(function (f) {
+  photos.forEach((p) => {
     const card = el("div", "photo");
     const img = el("img");
-    img.src = "fotograflar/" + f.dosya;
-    img.alt = f.baslik || "";
+    img.src = p.src;
+    img.alt = p.baslik || "";
     img.loading = "lazy";
     card.appendChild(img);
-    card.appendChild(el("h3", "", f.baslik || ""));
-    const n = counts[f.dosya] || 0;
+    card.appendChild(el("h3", "", p.baslik || ""));
+    const n = comments(p.id).length;
     card.appendChild(el("div", "count", n ? n + " yorum" : "Yorum yap"));
-    card.onclick = function () { openPhoto(f); };
+    card.onclick = () => openPhoto(p);
     grid.appendChild(card);
   });
 }
 
-function loadCounts() {
-  if (!SUPABASE_URL) {
-    const counts = {};
-    FOTOGRAFLAR.forEach(function (f) { counts[f.dosya] = demoGet(f.dosya).length; });
-    return drawGrid(counts);
-  }
-  api("yorumlar?select=foto").then(function (rows) {
-    const counts = {};
-    rows.forEach(function (r) { counts[r.foto] = (counts[r.foto] || 0) + 1; });
-    drawGrid(counts);
-  }).catch(function () { drawGrid({}); });
-}
-
-function loadComments() {
+function drawComments() {
   list.innerHTML = "";
-  list.appendChild(el("p", "note", "Yorumlar yükleniyor..."));
-  const getRows = SUPABASE_URL
-    ? api("yorumlar?select=isim,yorum,created_at&foto=eq." + encodeURIComponent(current.dosya) + "&order=created_at.asc")
-    : Promise.resolve(demoGet(current.dosya));
-  getRows
-    .then(function (rows) {
-      list.innerHTML = "";
-      if (!rows.length) list.appendChild(el("p", "note", "İlk yorumu sen yaz."));
-      rows.forEach(function (r) {
-        const c = el("div", "comment");
-        const who = el("span", "who", r.isim);
-        const when = el("span", "when", new Date(r.created_at).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }));
-        c.appendChild(who);
-        c.appendChild(when);
-        c.appendChild(el("p", "", r.yorum));
-        list.appendChild(c);
-      });
-    })
-    .catch(function () {
-      list.innerHTML = "";
-      list.appendChild(el("p", "note", "Yorumlar şu an yüklenemedi, biraz sonra tekrar dene."));
-    });
+  const rows = comments(current.id);
+  if (!rows.length) list.appendChild(el("p", "note", "İlk yorumu sen yaz."));
+  const ownStart = (ORNEK_YORUMLAR[current.id] || []).length;
+  rows.forEach((r, i) => {
+    const c = el("div", "comment");
+    c.appendChild(el("span", "who", r.isim));
+    c.appendChild(el("span", "when", trDate(r.created_at)));
+    c.appendChild(el("p", "", r.yorum));
+    if (isAdmin() && i >= ownStart) {
+      const del = el("button", "delete", "Yorumu sil");
+      del.onclick = () => {
+        const mine = read("demo-yorum-" + current.id, []);
+        mine.splice(i - ownStart, 1);
+        write("demo-yorum-" + current.id, mine);
+        drawComments();
+      };
+      c.appendChild(del);
+    }
+    list.appendChild(c);
+  });
 }
 
-function openPhoto(f) {
-  current = f;
-  document.getElementById("lb-img").src = "fotograflar/" + f.dosya;
-  document.getElementById("lb-img").alt = f.baslik || "";
-  document.getElementById("lb-title").textContent = f.baslik || "";
-  document.getElementById("lb-desc").textContent = f.aciklama || "";
-  note.textContent = "";
+function openPhoto(p) {
+  current = p;
+  $("lb-img").src = p.src;
+  $("lb-img").alt = p.baslik || "";
+  $("lb-title").textContent = p.baslik || "";
+  $("lb-desc").textContent = p.aciklama || "";
+  $("lb-delete").style.display = isAdmin() && !p.sabit ? "" : "none";
+  $("c-note").textContent = "";
   lightbox.classList.add("open");
   document.body.style.overflow = "hidden";
-  loadComments();
+  drawComments();
 }
 
 function closePhoto() {
+  if (!lightbox.classList.contains("open")) return;
   lightbox.classList.remove("open");
   document.body.style.overflow = "";
-  loadCounts();
+  drawGrid();
 }
 
-document.getElementById("close").onclick = closePhoto;
-lightbox.onclick = function (e) { if (e.target === lightbox) closePhoto(); };
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePhoto(); });
+$("close").onclick = closePhoto;
+lightbox.onclick = (e) => { if (e.target === lightbox) closePhoto(); };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePhoto(); });
 
-form.onsubmit = function (e) {
+$("comment-form").onsubmit = (e) => {
   e.preventDefault();
-  const isim = document.getElementById("c-name").value.trim();
-  const yorum = document.getElementById("c-text").value.trim();
+  const isim = $("c-name").value.trim(), yorum = $("c-text").value.trim();
   if (!isim || !yorum) return;
-  const btn = form.querySelector("button");
-  btn.disabled = true;
-  note.textContent = "Gönderiliyor...";
-  const send = SUPABASE_URL
-    ? api("yorumlar", {
-        method: "POST",
-        headers: { Prefer: "return=minimal" },
-        body: JSON.stringify({ foto: current.dosya, isim: isim, yorum: yorum })
-      })
-    : Promise.resolve(demoAdd(current.dosya, isim, yorum));
-  send.then(function () {
-    document.getElementById("c-text").value = "";
-    note.textContent = "Teşekkürler, yorumun eklendi.";
-    loadComments();
-  }).catch(function () {
-    note.textContent = "Yorum gönderilemedi, biraz sonra tekrar dene.";
-  }).finally(function () { btn.disabled = false; });
+  const mine = read("demo-yorum-" + current.id, []);
+  mine.push({ isim, yorum, created_at: new Date().toISOString() });
+  write("demo-yorum-" + current.id, mine);
+  $("c-text").value = "";
+  $("c-note").textContent = "Teşekkürler, yorumun eklendi.";
+  drawComments();
 };
 
-if (SUPABASE_URL) document.getElementById("demo-note").style.display = "none";
-loadCounts();
+/* ---- Site sahibi girişi (demo) ---- */
+
+function refreshAdmin() {
+  $("admin-bar").style.display = isAdmin() ? "" : "none";
+  $("upload-form").style.display = isAdmin() ? "" : "none";
+  $("login-form").style.display = "none";
+}
+
+$("show-login").onclick = () => {
+  if (isAdmin()) return;
+  $("admin-bar").style.display = "";
+  $("login-form").style.display = "";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+$("login-form").onsubmit = (e) => {
+  e.preventDefault();
+  if ($("l-pass").value !== DEMO_SIFRE) { $("l-note").textContent = "Şifre hatalı."; return; }
+  sessionStorage.setItem("demo-yonetici", "1");
+  e.target.reset();
+  $("l-note").textContent = "";
+  refreshAdmin();
+};
+
+$("logout").onclick = () => { sessionStorage.removeItem("demo-yonetici"); refreshAdmin(); };
+
+function shrink(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 1200;
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(img.src);
+      resolve(canvas.toDataURL("image/jpeg", 0.8));
+    };
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+$("upload-form").onsubmit = async (e) => {
+  e.preventDefault();
+  const file = $("u-file").files[0];
+  if (!file) return;
+  $("u-note").textContent = "Yükleniyor...";
+  try {
+    const src = await shrink(file);
+    const mine = read("demo-fotograflar", []);
+    mine.unshift({ id: "demo-" + Date.now(), src, baslik: $("u-title").value.trim(), aciklama: $("u-desc").value.trim() });
+    write("demo-fotograflar", mine);
+    e.target.reset();
+    $("u-note").textContent = "Paylaşıldı!";
+    drawGrid();
+  } catch (err) {
+    $("u-note").textContent = "Fotoğraf eklenemedi. Tarayıcının yeri dolmuş olabilir, daha küçük bir fotoğraf dene.";
+  }
+};
+
+$("lb-delete").onclick = () => {
+  if (!confirm("Bu fotoğraf ve yorumları silinsin mi?")) return;
+  write("demo-fotograflar", read("demo-fotograflar", []).filter((p) => p.id !== current.id));
+  localStorage.removeItem("demo-yorum-" + current.id);
+  closePhoto();
+};
+
+refreshAdmin();
+drawGrid();
 </script>
 
 </body>
