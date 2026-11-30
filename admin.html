@@ -423,10 +423,14 @@ body::after {
     </div>
     <p class="sub">Demo: Buradan yapılan paylaşımlar şimdilik sadece bu tarayıcıda görünür.</p>
 
+    <p class="note" style="margin-bottom:6px">Günlüğümden</p>
+    <div class="tabs" id="tabs-yazi"></div>
+    <p class="note" style="margin-bottom:6px">Keşif Defterim</p>
     <div class="tabs" id="tabs"></div>
 
     <form class="box" id="upload">
       <h2 id="upload-title">Yeni paylaşım</h2>
+      <span class="note" id="file-label">Fotoğraf</span>
       <input type="file" id="file" accept="image/*" required>
       <input id="title" maxlength="120" placeholder="Başlık">
       <textarea id="desc" maxlength="1000" placeholder="Açıklama (isteğe bağlı)"></textarea>
@@ -450,6 +454,9 @@ body::after {
 const DEMO_SIFRE = "demo123";
 
 const BOLUMLER = [
+  { ad: "Küçük notlar", sayfa: "kucuk-notlar.html", paylasim: "demo-notlar", yorum: "demo-notlar-yorum-", yazi: true },
+  { ad: "Hayatın içinden", sayfa: "hayatin-icinden.html", paylasim: "demo-hayat", yorum: "demo-hayat-yorum-", yazi: true },
+  { ad: "Anılar", sayfa: "anilar.html", paylasim: "demo-anilar", yorum: "demo-anilar-yorum-", yazi: true },
   { ad: "Fotoğraf albümüm", sayfa: "fotograf-albumum.html", paylasim: "demo-fotograflar", yorum: "demo-yorum-" },
   { ad: "Gezilerim", sayfa: "gezilerim.html", paylasim: "demo-gezi-paylasimlar", yorum: "demo-gezi-yorum-" },
   { ad: "Kitaplığım", sayfa: "kitapligim.html", paylasim: "demo-kitap-paylasimlar", yorum: "demo-kitap-yorum-" },
@@ -491,15 +498,21 @@ $("login").onsubmit = (e) => {
 $("logout").onclick = () => { sessionStorage.removeItem("demo-yonetici"); showPanel(); };
 
 function drawTabs() {
-  const tabs = $("tabs");
-  tabs.innerHTML = "";
+  $("tabs").innerHTML = "";
+  $("tabs-yazi").innerHTML = "";
   BOLUMLER.forEach((b) => {
+    const tabs = b.yazi ? $("tabs-yazi") : $("tabs");
     const t = el("button", "tab" + (b === bolum ? " active" : ""), b.ad);
     t.type = "button";
     t.onclick = () => { bolum = b; $("upload-note").textContent = ""; drawTabs(); drawItems(); };
     tabs.appendChild(t);
   });
-  $("upload-title").textContent = bolum.ad + " · yeni paylaşım";
+  $("upload-title").textContent = bolum.ad + " · yeni " + (bolum.yazi ? "yazı" : "paylaşım");
+  $("file").required = !bolum.yazi;
+  $("desc").required = !!bolum.yazi;
+  $("desc").placeholder = bolum.yazi ? "Yazın (paragraf için bir satır boş bırak)" : "Açıklama (isteğe bağlı)";
+  $("desc").style.minHeight = bolum.yazi ? "220px" : "";
+  $("file-label").textContent = bolum.yazi ? "Fotoğraf (isteğe bağlı)" : "Fotoğraf";
 }
 
 function commentBlock(id, container) {
@@ -547,14 +560,22 @@ function drawItems() {
 
   posts.forEach((p) => {
     const item = el("div", "item");
-    const img = el("img");
-    img.src = p.src;
-    img.alt = p.baslik || "";
-    item.appendChild(img);
+    if (p.src) {
+      const img = el("img");
+      img.src = p.src;
+      img.alt = p.baslik || "";
+      item.appendChild(img);
+    } else {
+      item.style.gridTemplateColumns = "1fr";
+    }
     const info = el("div");
     info.appendChild(el("h3", "", p.baslik || "(başlıksız)"));
-    if (p.aciklama) info.appendChild(el("p", "desc", p.aciklama));
-    commentBlock(p.id, info);
+    if (p.aciklama) {
+      const d = el("p", "desc", p.aciklama.length > 300 ? p.aciklama.slice(0, 300) + "..." : p.aciklama);
+      d.style.whiteSpace = "pre-wrap";
+      info.appendChild(d);
+    }
+    if (!bolum.yazi) commentBlock(p.id, info);
     const del = el("button", "delete", "Paylaşımı sil");
     del.style.marginTop = "8px";
     del.onclick = () => {
@@ -604,15 +625,16 @@ function shrink(file) {
 $("upload").onsubmit = async (e) => {
   e.preventDefault();
   const file = $("file").files[0];
-  if (!file) return;
-  $("upload-note").textContent = "Yükleniyor...";
+  if (!file && !bolum.yazi) return;
+  $("upload-note").textContent = "Kaydediliyor...";
   try {
-    const src = await shrink(file);
+    const src = file ? await shrink(file) : "";
     const posts = read(bolum.paylasim, []);
-    posts.unshift({ id: "demo-" + Date.now(), src, baslik: $("title").value.trim(), aciklama: $("desc").value.trim() });
+    posts.unshift({ id: "demo-" + Date.now(), src, baslik: $("title").value.trim(), aciklama: $("desc").value.trim(), tarih: new Date().toISOString() });
     write(bolum.paylasim, posts);
     e.target.reset();
     $("upload-note").textContent = "Paylaşıldı! " + bolum.ad + " sayfasında görünüyor.";
+    $("desc").style.minHeight = bolum.yazi ? "220px" : "";
     drawItems();
   } catch (err) {
     $("upload-note").textContent = "Eklenemedi. Tarayıcının yeri dolmuş olabilir, daha küçük bir fotoğraf dene.";

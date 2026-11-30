@@ -93,6 +93,22 @@ nav a {
   margin-bottom: 12px;
 }
 
+.entry img {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 18px;
+  background: #eee5da;
+}
+
+.empty {
+  text-align: center;
+  color: #8c786d;
+  font-style: italic;
+  padding: 30px 0;
+}
+
 .back {
   display: inline-block;
   margin-top: 10px;
@@ -170,20 +186,8 @@ body::after {
 
 <div class="entries">
 
-  <!--
-    YENİ YAZI EKLEMEK İÇİN:
-    Aşağıdaki <article class="entry"> ... </article> bloğunu
-    olduğu gibi kopyala ve hemen altına yapıştır.
-    Sonra tarihi, başlığı ve metni kendine göre değiştir.
-    Yeni bir paragraf için yeni bir <p> ... </p> satırı ekle.
-    En yeni yazıyı en üste koyabilirsin.
-  -->
-
-  <article class="entry">
-    <div class="date">Tarih buraya</div>
-    <h2>Başlık buraya</h2>
-    <p>Yazını buraya yaz...</p>
-  </article>
+  <!-- Yazılar admin.html sayfasından paylaşılır ve burada görünür. -->
+  <div id="entries"></div>
 
   <a class="back" href="index.html#gunlugum">← Günlüğüme dön</a>
 
@@ -194,6 +198,49 @@ body::after {
 <footer>
   © 2026 Kendime Ait Bir Yer · Sevgiyle hazırlandı.
 </footer>
+
+<script>
+/* DEMO: Yazılar admin sayfasından eklenir ve şimdilik sadece o tarayıcıda görünür. */
+(function () {
+  const box = document.getElementById("entries");
+  let posts = [];
+  try { posts = JSON.parse(localStorage.getItem("demo-notlar")) || []; } catch (e) {}
+  if (!posts.length) {
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "Henüz bir yazı paylaşılmadı. Yakında burada olacak.";
+    box.appendChild(p);
+    return;
+  }
+  posts.forEach(function (post) {
+    const art = document.createElement("article");
+    art.className = "entry";
+    if (post.src) {
+      const img = document.createElement("img");
+      img.src = post.src;
+      img.alt = post.baslik || "";
+      art.appendChild(img);
+    }
+    const date = document.createElement("div");
+    date.className = "date";
+    date.textContent = new Date(post.tarih).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+    art.appendChild(date);
+    if (post.baslik) {
+      const h = document.createElement("h2");
+      h.textContent = post.baslik;
+      art.appendChild(h);
+    }
+    (post.aciklama || "").split(/\n\s*\n/).forEach(function (para) {
+      if (!para.trim()) return;
+      const p = document.createElement("p");
+      p.textContent = para.trim();
+      p.style.whiteSpace = "pre-wrap";
+      art.appendChild(p);
+    });
+    box.appendChild(art);
+  });
+})();
+</script>
 
 </body>
 </html>
