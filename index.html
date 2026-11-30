@@ -180,6 +180,37 @@ footer {
     padding: 50px 7%;
   }
 }
+/* Kenarlardaki sarmaşık ve çiçek süsleri */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 110px;
+  background: url("susler/sarmasik.svg") repeat-y;
+  background-size: 110px auto;
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 5;
+}
+
+body::before { left: -14px; }
+
+body::after {
+  right: -14px;
+  transform: scaleX(-1);
+  background-position: 0 -300px;
+}
+
+@media(max-width: 900px) {
+  body::before, body::after { width: 60px; background-size: 60px auto; opacity: 0.5; }
+}
+
+@media(max-width: 600px) {
+  body::before, body::after { display: none; }
+}
+
 </style>
 </head>
 

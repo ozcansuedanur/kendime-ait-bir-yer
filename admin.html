@@ -362,6 +362,37 @@ footer {
 .delete { background: none; border: none; color: #a0626a; font-family: Georgia, serif; font-style: italic; font-size: 12px; cursor: pointer; white-space: nowrap; }
 .note { color: #8c786d; font-size: 13px; font-style: italic; }
 .topline { display: flex; justify-content: space-between; align-items: baseline; }
+/* Kenarlardaki sarmaşık ve çiçek süsleri */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 110px;
+  background: url("susler/sarmasik.svg") repeat-y;
+  background-size: 110px auto;
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 5;
+}
+
+body::before { left: -14px; }
+
+body::after {
+  right: -14px;
+  transform: scaleX(-1);
+  background-position: 0 -300px;
+}
+
+@media(max-width: 900px) {
+  body::before, body::after { width: 60px; background-size: 60px auto; opacity: 0.5; }
+}
+
+@media(max-width: 600px) {
+  body::before, body::after { display: none; }
+}
+
 </style>
 </head>
 
