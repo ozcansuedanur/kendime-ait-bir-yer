@@ -99,6 +99,25 @@ section {
   transform: translateY(-5px);
 }
 
+a.card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+a.card:hover {
+  border-color: #c9a9a0;
+  box-shadow: 0 8px 20px rgba(113, 60, 67, 0.08);
+}
+
+.card .more {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #956b61;
+  font-style: italic;
+}
+
 .card .symbol {
   font-size: 30px;
   margin-bottom: 18px;
@@ -207,23 +226,26 @@ footer {
   </p>
 
   <div class="cards">
-    <div class="card">
+    <a class="card" href="kucuk-notlar.html">
       <div class="symbol">✧</div>
       <h3>Küçük notlar</h3>
       <p>Gün içinde aklımda kalan düşünceler ve kendime bıraktığım satırlar.</p>
-    </div>
+      <span class="more">Okumak için tıkla →</span>
+    </a>
 
-    <div class="card">
+    <a class="card" href="hayatin-icinden.html">
       <div class="symbol">♡</div>
       <h3>Hayatın içinden</h3>
       <p>Gündelik hayatın içinde fark ettiğim küçük güzellikler.</p>
-    </div>
+      <span class="more">Okumak için tıkla →</span>
+    </a>
 
-    <div class="card">
+    <a class="card" href="anilar.html">
       <div class="symbol">☁</div>
       <h3>Anılar</h3>
       <p>Unutmak istemediğim günler, insanlar ve güzel tesadüfler.</p>
-    </div>
+      <span class="more">Okumak için tıkla →</span>
+    </a>
   </div>
 </section>
 
@@ -272,4 +294,4 @@ footer {
 </footer>
 
 </body>
-</html>
+</html>
