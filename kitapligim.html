@@ -306,57 +306,6 @@ footer {
   font-style: italic;
 }
 
-.admin-bar {
-  max-width: 1100px;
-  margin: 0 auto 26px;
-  padding: 0 20px;
-}
-
-.panel {
-  background: #fffdf9;
-  border: 1px solid #e9ded3;
-  padding: 24px;
-  display: grid;
-  gap: 10px;
-  max-width: 520px;
-}
-
-.panel h3 {
-  font-size: 19px;
-  font-weight: normal;
-  color: #713c43;
-}
-
-.panel input,
-.panel textarea {
-  font-family: Georgia, serif;
-  font-size: 15px;
-  padding: 11px;
-  border: 1px solid #e2d4c7;
-  background: #f8f4ed;
-  color: #46352f;
-}
-
-.panel button,
-.link-btn {
-  justify-self: start;
-  background: #713c43;
-  color: #f8f4ed;
-  border: none;
-  padding: 10px 24px;
-  font-family: Georgia, serif;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.link-btn.light {
-  background: none;
-  color: #956b61;
-  padding: 0;
-  font-style: italic;
-  font-size: 13px;
-}
-
 .delete {
   background: none;
   border: none;
@@ -368,13 +317,6 @@ footer {
   margin-top: 6px;
 }
 
-.footer-login {
-  color: #e9d3d0;
-  font-size: 11px;
-  margin-left: 8px;
-  cursor: pointer;
-  opacity: 0.6;
-}
 </style>
 </head>
 
@@ -398,28 +340,6 @@ footer {
   <p>Okuduğum kitaplar, sevdiğim cümleler ve kitap yorumlarım.</p>
 </div>
 
-<!-- Sadece site sahibi giriş yapınca görünen alan -->
-<div class="admin-bar" id="admin-bar" style="display:none">
-
-  <form class="panel" id="login-form" style="display:none">
-    <h3>Giriş yap</h3>
-    <input type="password" id="l-pass" placeholder="Şifre" required>
-    <button type="submit">Giriş</button>
-    <span class="note" id="l-note"></span>
-  </form>
-
-  <form class="panel" id="upload-form" style="display:none">
-    <h3>Yeni kitap paylaş</h3>
-    <input type="file" id="u-file" accept="image/*" required>
-    <input id="u-title" maxlength="120" placeholder="Başlık">
-    <textarea id="u-desc" maxlength="1000" placeholder="Açıklama (isteğe bağlı)"></textarea>
-    <button type="submit">Paylaş</button>
-    <span class="note" id="u-note"></span>
-    <span class="note">Demo: Buradan eklediğin fotoğraflar şimdilik yalnızca bu tarayıcıda görünür.</span>
-    <button type="button" class="link-btn light" id="logout">Çıkış yap</button>
-  </form>
-
-</div>
 
 <div class="album">
   <div class="grid" id="grid"></div>
@@ -434,7 +354,6 @@ footer {
     <img id="lb-img" alt="">
     <h2 id="lb-title"></h2>
     <p class="desc" id="lb-desc"></p>
-    <button class="delete" id="lb-delete" style="display:none">Bu fotoğrafı sil</button>
 
     <div class="comments">
       <h3>Yorumlar</h3>
@@ -452,17 +371,15 @@ footer {
 
 <footer>
   © 2026 Kendime Ait Bir Yer · Sevgiyle hazırlandı.
-  <span class="footer-login" id="show-login">giriş</span>
 </footer>
 
 <script>
 /* =========================================================
-   KITAPLIĞIM (DEMO)
+   KİTAPLIĞIM (DEMO)
 
-   Sitede paylaşmayı denemek için:
-   Sayfanın en altındaki küçük "giriş" yazısına tıkla,
-   aşağıdaki DEMO_SIFRE ile giriş yap. Üstte "Yeni fotoğraf
-   paylaş" kutusu çıkar. Ziyaretçiler sadece yorum yazabilir.
+   Paylaşım yapmak ve yorumları yönetmek için admin.html
+   sayfasını kullan (adres: siteadresi/admin.html).
+   Ziyaretçiler bu sayfada sadece yorum yazabilir.
 
    ÖNEMLİ: Bu bir demo. Sitede paylaşılan fotoğraflar ve
    yorumlar sadece o tarayıcıda saklanır, başkaları göremez.
@@ -470,8 +387,6 @@ footer {
    için: fotoğrafı GitHub'da "fotograflar" klasörüne yükle
    ve aşağıdaki FOTOGRAFLAR listesine bir satır ekle.
    ========================================================= */
-
-const DEMO_SIFRE = "demo123";
 
 const FOTOGRAFLAR = [
   // Örnek: { dosya: "kucuk-prens.jpg", baslik: "Küçük Prens", aciklama: "En sevdiğim cümle..." },
@@ -491,7 +406,7 @@ function read(key, fallback) {
 }
 function write(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
 
-function isAdmin() { return sessionStorage.getItem("demo-yonetici") === "1"; }
+function isAdmin() { return false; }
 
 function allPhotos() {
   const mine = read("demo-kitap-paylasimlar", []);
@@ -568,7 +483,6 @@ function openPhoto(p) {
   $("lb-img").alt = p.baslik || "";
   $("lb-title").textContent = p.baslik || "";
   $("lb-desc").textContent = p.aciklama || "";
-  $("lb-delete").style.display = isAdmin() && !p.sabit ? "" : "none";
   $("c-note").textContent = "";
   lightbox.classList.add("open");
   document.body.style.overflow = "hidden";
@@ -598,76 +512,6 @@ $("comment-form").onsubmit = (e) => {
   drawComments();
 };
 
-/* ---- Site sahibi girişi (demo) ---- */
-
-function refreshAdmin() {
-  $("admin-bar").style.display = isAdmin() ? "" : "none";
-  $("upload-form").style.display = isAdmin() ? "" : "none";
-  $("login-form").style.display = "none";
-}
-
-$("show-login").onclick = () => {
-  if (isAdmin()) return;
-  $("admin-bar").style.display = "";
-  $("login-form").style.display = "";
-  window.scrollTo({ top: 0, behavior: "smooth" });
-};
-
-$("login-form").onsubmit = (e) => {
-  e.preventDefault();
-  if ($("l-pass").value !== DEMO_SIFRE) { $("l-note").textContent = "Şifre hatalı."; return; }
-  sessionStorage.setItem("demo-yonetici", "1");
-  e.target.reset();
-  $("l-note").textContent = "";
-  refreshAdmin();
-};
-
-$("logout").onclick = () => { sessionStorage.removeItem("demo-yonetici"); refreshAdmin(); };
-
-function shrink(file) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      const max = 1200;
-      const scale = Math.min(1, max / Math.max(img.width, img.height));
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.round(img.width * scale);
-      canvas.height = Math.round(img.height * scale);
-      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-      URL.revokeObjectURL(img.src);
-      resolve(canvas.toDataURL("image/jpeg", 0.8));
-    };
-    img.onerror = reject;
-    img.src = URL.createObjectURL(file);
-  });
-}
-
-$("upload-form").onsubmit = async (e) => {
-  e.preventDefault();
-  const file = $("u-file").files[0];
-  if (!file) return;
-  $("u-note").textContent = "Yükleniyor...";
-  try {
-    const src = await shrink(file);
-    const mine = read("demo-kitap-paylasimlar", []);
-    mine.unshift({ id: "demo-" + Date.now(), src, baslik: $("u-title").value.trim(), aciklama: $("u-desc").value.trim() });
-    write("demo-kitap-paylasimlar", mine);
-    e.target.reset();
-    $("u-note").textContent = "Paylaşıldı!";
-    drawGrid();
-  } catch (err) {
-    $("u-note").textContent = "Fotoğraf eklenemedi. Tarayıcının yeri dolmuş olabilir, daha küçük bir fotoğraf dene.";
-  }
-};
-
-$("lb-delete").onclick = () => {
-  if (!confirm("Bu fotoğraf ve yorumları silinsin mi?")) return;
-  write("demo-kitap-paylasimlar", read("demo-kitap-paylasimlar", []).filter((p) => p.id !== current.id));
-  localStorage.removeItem("demo-kitap-yorum-" + current.id);
-  closePhoto();
-};
-
-refreshAdmin();
 drawGrid();
 </script>
 
